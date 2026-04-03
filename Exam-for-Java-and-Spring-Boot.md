@@ -18,3 +18,24 @@
 * B. REPEATABLE_READ
 * C. READ_UNCOMMITTED
 * D. READ_COMMITTED
+
+### 4. 
+*
+
+### 5.
+*
+
+### 6.
+*
+
+### 7.
+*
+
+### 8.
+*
+
+### 9.
+*
+
+### 10.
+*
