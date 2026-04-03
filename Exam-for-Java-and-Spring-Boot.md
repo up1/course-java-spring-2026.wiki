@@ -37,8 +37,11 @@
 * **C. It uses an event-loop model with a small, fixed number of threads to handle many concurrent connections**
 * D. It requires a Virtual Thread for every incoming socket connection
 
-### 7.
-*
+### 7. In a Spring Boot application, how do you handle multiple DataSources properly ?
+* A. Put all database credentials in a single application.properties string separated by commas
+* **B. Configure separate @Bean definitions for each DataSource and use @Qualifier to inject them**
+* C. Define multiple @Primary beans for each DataSource
+* D. Multiple DataSources are not supported in Spring Boot
 
 ### 8.
 *
