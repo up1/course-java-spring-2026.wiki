@@ -19,14 +19,23 @@
 * C. READ_UNCOMMITTED
 * D. READ_COMMITTED
 
-### 4. 
-*
+### 4. What is the primary benefit of using GraalVM Native Image for a Spring Boot application ?
+* **A. Significantly faster startup time and lower memory footprint**
+* B. Improved peak throughput after the JIT compiler warms up
+* C. Ability to use Dynamic Class Loading at runtime
+* D. Automatic conversion of synchronous code to asynchronous code
 
-### 5.
-*
+### 5. Which Resilience4j pattern is used to prevent a cascade of failures by temporarily stopping requests to a struggling downstream service ?
+* A. Retry
+* B. Bulkhead
+* C. Rate Limiter
+* **D. Circuit Breaker**
 
-### 6.
-*
+### 6. How does Spring WebFlux handle concurrency compared to Spring MVC (Tomcat) ?
+* A. It uses one thread per request
+* B. It automatically converts all Java Collections to Streams
+* **C. It uses an event-loop model with a small, fixed number of threads to handle many concurrent connections**
+* D. It requires a Virtual Thread for every incoming socket connection
 
 ### 7.
 *
