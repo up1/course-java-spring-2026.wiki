@@ -43,11 +43,20 @@
 * C. Define multiple @Primary beans for each DataSource
 * D. Multiple DataSources are not supported in Spring Boot
 
-### 8.
-*
+### 8. When processing a file that is significantly larger than the available RAM, which approach is recommended ?
+* A. Increase the JVM heap size to be larger than the file.
+* B. Read the entire file into a List.
+* C. Convert the file to a Base64 string before processing.
+* **D. Use Files.lines() or a BufferedReader to process the file line-by-line using a Stream**
 
-### 9.
-*
+### 9. How does Java's 'CompletableFuture' differ from a standard 'Future' ?
+* A. Standard Future is faster than CompletableFuture
+* **B. CompletableFuture allows for functional-style callbacks and chaining (e.g., thenApply, thenAccept)**
+* C. CompletableFuture cannot be canceled.
+* D. CompletableFuture only works with Virtual Threads
 
-### 10.
-*
+### 10. Which of the following is a key feature introduced in the Java Stream API for better efficiency ?
+* A. Replacing all loops with recursive functions.
+* **B. Lazy evaluation and Short-circuiting**
+* C. Eager evaluation of all intermediate operations.
+* D. Automatic conversion of data to JSON
