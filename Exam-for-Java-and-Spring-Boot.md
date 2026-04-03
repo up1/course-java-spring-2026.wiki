@@ -6,3 +6,9 @@
 * B. Virtual threads cannot perform blocking I/O; they must use non-blocking NIO APIs
 * C. The underlying platform thread is blocked until the I/O operation completes
 * **D. The virtual thread is unmounted from the platform thread, allowing the platform thread to execute other virtual threads**
+
+### 2. When designing a database for a 'Read-Heavy' system, which strategy is most effective for improving performance ?
+* A. Normalizing the database to the 3rd Normal Form (3NF)
+* B. Removing all indexes to speed up table scans
+* C. Strictly using 'Write-Through' caching only
+* **D. Implementing Denormalization and Materialized Views**
