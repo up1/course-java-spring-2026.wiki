@@ -12,3 +12,9 @@
 * B. Removing all indexes to speed up table scans
 * C. Strictly using 'Write-Through' caching only
 * **D. Implementing Denormalization and Materialized Views**
+
+### 3. In Spring Transaction management, which Isolation level prevents 'Phantom Reads' ?
+* **A. SERIALIZABLE**
+* B. REPEATABLE_READ
+* C. READ_UNCOMMITTED
+* D. READ_COMMITTED
