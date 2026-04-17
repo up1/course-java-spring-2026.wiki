@@ -29,3 +29,9 @@
 * B. It is a tool used exclusively for connecting to SQL databases
 * C. It prevents the use of interfaces
 * D. It manually creates every object using the 'new' keyword
+
+## 6. When testing the Controller layer, what does '@WebMvcTest' provide ?
+* A. A full server start-up with a real database connection
+* **B. A slice of the Spring Context focusing only on MVC components (Controllers, Filters, etc.)**
+* C. Automatic generation of documentation for the API
+* D. A way to test the Repository layer directly
