@@ -35,3 +35,9 @@
 * **B. A slice of the Spring Context focusing only on MVC components (Controllers, Filters, etc.)**
 * C. Automatic generation of documentation for the API
 * D. A way to test the Repository layer directly
+
+## 7. Why is the Service Layer considered the 'Business Process' layer ?
+* A. Because it handles HTTP status codes
+* B. Because it writes raw SQL queries
+* **C. Because it contains the core logic, rules, and transaction management of the application**
+* D. Because it is the only layer that uses the @Bean annotation
