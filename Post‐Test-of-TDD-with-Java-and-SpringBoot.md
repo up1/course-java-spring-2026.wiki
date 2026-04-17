@@ -41,3 +41,9 @@
 * B. Because it writes raw SQL queries
 * **C. Because it contains the core logic, rules, and transaction management of the application**
 * D. Because it is the only layer that uses the @Bean annotation
+
+## 8. In the Repository Layer, what does '@DataJpaTest' automatically do to transactions after a test method finishes ?
+* **A. Rolls back the transaction**
+* B. Sends an email notification of the test result
+* C. Commits the changes to the database permanently
+* D. Deletes the entire database schema
