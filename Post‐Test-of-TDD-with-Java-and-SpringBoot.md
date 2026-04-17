@@ -17,3 +17,9 @@
 * B. The developer must manually check the logs to see if the test passed
 * C. The test code should be able to fix the production code automatically
 * **D. The test should have a clear pass/fail output without human interpretation**
+
+## 4. What is the main difference between a 'Stub' and a 'Mock' in Test Doubles ?
+* A. Mocks are always faster than Stubs
+* **B. Stubs provide canned answers; Mocks verify that specific calls were made (behavior verification)**
+* C. Stubs verify behavior; Mocks provide state
+* D. Stubs are used in Spring Boot; Mocks are used in Vanilla Java
