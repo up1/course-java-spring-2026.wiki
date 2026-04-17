@@ -53,3 +53,9 @@
 * **B. It allows running the same test logic with different inputs and expected outputs to reduce code duplication**
 * C. It automatically fixes syntax errors in the production code
 * D. It makes the test code 10 times faster
+
+## 10. Which Test Double is an 'actual implementation' that is simplified (e.g., an In-Memory Database) ?
+* A. Mock
+* B. Spy
+* C. Dummy
+* D. Fake
