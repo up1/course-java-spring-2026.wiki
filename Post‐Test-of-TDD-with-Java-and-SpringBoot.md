@@ -11,3 +11,9 @@
 * **B. The actual result is compared against the expected outcome**
 * C. The method under test is executed.
 * D. The test environment is initialized
+
+## 3. According to the FIRST principles of testing, what does 'Self-Validating' mean ?
+* A. The test should run automatically on a schedule
+* B. The developer must manually check the logs to see if the test passed
+* C. The test code should be able to fix the production code automatically
+* **D. The test should have a clear pass/fail output without human interpretation**
