@@ -23,3 +23,9 @@
 * **B. Stubs provide canned answers; Mocks verify that specific calls were made (behavior verification)**
 * C. Stubs verify behavior; Mocks provide state
 * D. Stubs are used in Spring Boot; Mocks are used in Vanilla Java
+
+## 5. In Spring Boot, what is the role of Dependency Injection (DI) ?
+* **A. It allows a class to receive its dependencies from an external source (the Spring Container)**
+* B. It is a tool used exclusively for connecting to SQL databases
+* C. It prevents the use of interfaces
+* D. It manually creates every object using the 'new' keyword
