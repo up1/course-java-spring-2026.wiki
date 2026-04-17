@@ -47,3 +47,9 @@
 * B. Sends an email notification of the test result
 * C. Commits the changes to the database permanently
 * D. Deletes the entire database schema
+
+## 9. What is the benefit of using 'Data-Driven Tests' (@ParameterizedTest) in JUnit ?
+* A. It is required for every Spring Boot project
+* **B. It allows running the same test logic with different inputs and expected outputs to reduce code duplication**
+* C. It automatically fixes syntax errors in the production code
+* D. It makes the test code 10 times faster
