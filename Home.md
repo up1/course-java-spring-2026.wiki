@@ -2,5 +2,5 @@
 
 
 ## Workshops
-* [Shop API]
+* [Shop API](https://github.com/up1/demo-springboot-shop-api)
   * Threading model
