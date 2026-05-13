@@ -1,4 +1,7 @@
 # Error handling in Spring Boot
+* Centralization
+* Consistency
+* Security
 
 
 ## 1. Define a Standard Error Response
