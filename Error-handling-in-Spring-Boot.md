@@ -68,3 +68,17 @@ public User getUser(@PathVariable Long id) {
         .orElseThrow(() -> new ResourceNotFoundException("User not found with ID: " + id));
 }
 ```
+
+## 5. Generic Error Response Wrappers
+```
+// A generic wrapper for error details
+public class ApiError<T> {
+    private String message;
+    private T details; // Can hold a String, a Map, or a custom Object
+
+    public ApiError(String message, T details) {
+        this.message = message;
+        this.details = details;
+    }
+}
+```
