@@ -147,3 +147,22 @@ Config `application.properties`
 spring.cloud.openfeign.client.config.default.connect-timeout=2000
 spring.cloud.openfeign.client.config.default.read-timeout=2000
 ```
+
+Write test case
+```
+@DisplayName("Slow response")
+void case03() throws Exception {
+    // Arrange
+    mockUserService.stubFor(get(urlPathEqualTo("/users/1"))
+            .willReturn(aResponse()
+                    .withHeader(CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                    .withFixedDelay(5000)
+                    .withStatus(200)));
+    // Act
+    RetryableException exception = assertThrows(RetryableException.class, () -> {
+        userGateway.getUserById(1L);
+    });
+    // Assert
+    assertEquals("Read timed out executing GET http://localhost:8888/users/1", exception.getMessage());
+}
+```
