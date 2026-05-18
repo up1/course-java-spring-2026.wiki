@@ -7,6 +7,12 @@
       <groupId>org.springframework.cloud</groupId>
       <artifactId>spring-cloud-starter-openfeign</artifactId>
 </dependency>
+
+<dependency>
+      <groupId>org.wiremock.integrations</groupId>
+      <artifactId>wiremock-spring-boot</artifactId>
+      <version>4.0.9</version>
+</dependency>
 ```
 
 ## 2. Enable Feign Clients in Main class
@@ -32,5 +38,24 @@ public interface UserGateway {
     @RequestMapping(method = RequestMethod.GET, value = "/users/{userId}", produces = "application/json")
     User getUserById(@PathVariable("userId") Long postId);
 
+}
+```
+
+## 4. Create Testing with Wiremock
+```
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@EnableWireMock({
+        @ConfigureWireMock(
+                name = "my-mock",
+                port = 8888)
+})
+class UserGatewayTest {
+
+    @InjectWireMock("my-mock")
+    WireMockServer mockUserService;
+
+    @Test
+    void getUserById() {
+    }
 }
 ```
