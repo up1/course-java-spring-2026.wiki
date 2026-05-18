@@ -69,3 +69,27 @@ class HelloIntegrationTest {
 
 }
 ```
+
+## 4. Initial data for testing from file
+* schema.sql
+* data.sql
+
+File `application.properties`
+```
+spring.sql.init.mode=always
+```
+
+File `schema.sql`
+```
+create table if not exists hello (
+     id bigserial not null,
+     message varchar not null
+);
+```
+
+File `data.sql`
+```
+insert into hello (id, message) values (1, 'message 01');
+insert into hello (id, message) values (2, 'message 02');
+insert into hello (id, message) values (3, 'message 03');
+```
