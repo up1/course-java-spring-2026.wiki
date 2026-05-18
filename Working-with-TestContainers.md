@@ -70,6 +70,18 @@ class HelloIntegrationTest {
 }
 ```
 
+Entity class
+```
+@Entity
+public class Hello {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long id;
+    private String message;
+...
+```
+
 ## 4. Initial data for testing from file
 * schema.sql
 * data.sql
