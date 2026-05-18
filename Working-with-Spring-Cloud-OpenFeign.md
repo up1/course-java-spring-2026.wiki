@@ -142,6 +142,7 @@ void case02() throws Exception {
 ## 7. Test case :: Timeout
 
 Config `application.properties`
+* Defaults: Standard OpenFeign defaults are generally 10 seconds for connection and 60 seconds for reading
 ```
 # Timeouts in milliseconds
 spring.cloud.openfeign.client.config.default.connect-timeout=2000
