@@ -18,3 +18,19 @@ public class Demoday1Application {
 	public static void main(String[] args) {
 ...
 ```
+
+## 3. Create Gateway interface to call External API
+* https://jsonplaceholder.typicode.com/users/1
+
+```
+@FeignClient(value = "jplaceholder", url = "https://jsonplaceholder.typicode.com")
+public interface UserGateway {
+
+    @RequestMapping(method = RequestMethod.GET, value = "/users")
+    List<User> getUsers();
+
+    @RequestMapping(method = RequestMethod.GET, value = "/users/{userId}", produces = "application/json")
+    User getUserById(@PathVariable("userId") Long postId);
+
+}
+```
