@@ -34,3 +34,38 @@ spring.datasource.password=test
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
 ```
+
+## 3. Spring Boot Testing with TestContainers
+* PostgreSQL
+* Initial data for testing
+
+```
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@Testcontainers
+class HelloIntegrationTest {
+
+    @Container
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres");
+
+    @Autowired
+    private HelloService helloService;
+    @Autowired
+    private HelloRepository helloRepository;
+
+    @Test
+    void case01() {
+        // Assert
+        Hello h1 = new Hello("message 1");
+        Hello h2 = new Hello("message 1");
+        Hello h3 = new Hello("message 1");
+        helloRepository.save(h1);
+        helloRepository.save(h2);
+        helloRepository.save(h3);
+        // Act
+        List<Hello> dataList = helloService.fetchFromDb();
+        // Assert
+        assertEquals(3, dataList.size());
+    }
+
+}
+```
