@@ -9,4 +9,12 @@
 </dependency>
 ```
 
-## 
+## 2. Enable Feign Clients in Main class
+```
+@SpringBootApplication
+@EnableFeignClients
+public class Demoday1Application {
+
+	public static void main(String[] args) {
+...
+```
