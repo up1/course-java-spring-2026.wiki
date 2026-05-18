@@ -114,3 +114,27 @@ class UserGatewayTest {
     }
 }
 ```
+
+## 6. Case :: 404
+```
+@Test
+@DisplayName("Failure case with 404")
+void case02() throws Exception {
+    // Arrange
+    mockUserService.stubFor(get(urlPathEqualTo("/users/1"))
+            .willReturn(aResponse()
+                    .withBody(read("classpath:userApiResponse404.json"))
+                    .withHeader(CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                    .withStatus(404)));
+    // Act
+    FeignException exception = assertThrows(FeignException.class, () -> {
+        userGateway.getUserById(1L);
+    });
+    // Assert
+    assertEquals(404, exception.status());
+    assertEquals("""
+            {
+              "message": "User not found in system"
+            }""", exception.contentUTF8());
+}
+```
