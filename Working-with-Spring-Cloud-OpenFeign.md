@@ -138,3 +138,12 @@ void case02() throws Exception {
             }""", exception.contentUTF8());
 }
 ```
+
+## 7. Test case :: Timeout
+
+Config `application.properties`
+```
+# Timeouts in milliseconds
+spring.cloud.openfeign.client.config.default.connect-timeout=2000
+spring.cloud.openfeign.client.config.default.read-timeout=2000
+```
