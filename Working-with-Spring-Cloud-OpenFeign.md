@@ -29,7 +29,7 @@ public class Demoday1Application {
 * https://jsonplaceholder.typicode.com/users/1
 
 ```
-@FeignClient(value = "jplaceholder", url = "https://jsonplaceholder.typicode.com")
+@FeignClient(value = "user-service", url = "${user.api.url}")
 public interface UserGateway {
 
     @RequestMapping(method = RequestMethod.GET, value = "/users")
