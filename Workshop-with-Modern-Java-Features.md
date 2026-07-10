@@ -40,3 +40,12 @@ public sealed class CipherEngine permits AESEngine, DESEngine {
     // Core engine logic remains secure from outside tampering
 }
 ```
+
+**Problem 4: Messy State Machine Tracking (UI & API States)**
+```
+public sealed interface ApiResponse<T> permits Loading, Success, Failure {}
+
+public record Loading<T>() implements ApiResponse<T> {}
+public record Success<T>(T data) implements ApiResponse<T> {}
+public record Failure<T>(String errorMessage, Throwable cause) implements ApiResponse<T> {}
+```
