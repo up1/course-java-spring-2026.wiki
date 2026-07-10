@@ -5,6 +5,45 @@
 ## 1. Java Generic
 * Remove duplicate code
 
+Before code
+```
+class UserRepository {
+    public User findById(Long id) {
+        // query user
+        return new User(id, "Somkiat");
+    }
+}
+
+class ProductRepository {
+    public Product findById(Long id) {
+        // query product
+        return new Product(id, "Laptop");
+    }
+}
+```
+
+After with Generic
+```
+interface Repository<T, ID> {
+    T findById(ID id);
+    void save(T data);
+}
+```
+
+Implementation class
+```
+class UserRepository implements Repository<User, Long> {
+    public User findById(Long id) {
+        return new User(id, "Somkiat");
+    }
+
+    public void save(User user) {
+        System.out.println("Save user: " + user.name());
+    }
+}
+```
+
+
 
 ## 2. Seal class
 * Sealed classes in Java solve the problem of uncontrolled inheritance by restricting which subclasses can extend or implement a given class or interface.
