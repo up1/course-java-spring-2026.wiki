@@ -43,7 +43,7 @@ class UserRepository implements Repository<User, Long> {
 }
 ```
 
-Example with API Response
+**Example with API Response**
 ```
 // Before
 class UserResponse {
