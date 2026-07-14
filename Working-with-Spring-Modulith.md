@@ -3,3 +3,7 @@
   * Order module
   * Report module
   * Communicate with event-based with H2 database
+
+
+### Reference websites
+* https://levelup.gitconnected.com/architecture-style-modulith-vs-microservices-90c7c75713db
