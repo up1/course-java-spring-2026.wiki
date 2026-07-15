@@ -1,6 +1,22 @@
-# Workshop with Modern Java Features
+# Modern Java Features
 * Java Generic
 * Seal class
+
+## JDK Enhancement Proposals (JEPs)
+* https://openjdk.org/jeps
+
+Category | JEP | Recommended for
+-- | -- | --
+Biggest scalability improvement | 444 Virtual Threads | Spring Boot, REST APIs, Microservices
+Best language improvement | 441 Pattern Matching for switch | Everyday Java development
+Better domain modeling | 409 Sealed Classes | DDD, Clean Architecture
+Better immutable data | 440 Record Patterns | DTOs, Events
+Better collections | 431 Sequenced Collections | Collection APIs
+Lower latency GC | 439 Generational ZGC | Large-memory applications
+Easier Java learning | 512 Compact Source Files | Beginners, scripting
+Native interop | Foreign Function & Memory API | JNI replacement
+High-performance computing | Vector API | AI, ML, image processing
+
 
 ## 1. Java Generic
 * Remove duplicate code
