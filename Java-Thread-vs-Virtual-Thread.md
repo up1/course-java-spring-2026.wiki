@@ -75,3 +75,36 @@ public class MainMillionVT {
     }
 }
 ```
+
+## Structured Concurrency in Java
+* Deterministic Lifetimes (No Zombie Threads)
+* Short-Circuiting Error Handling
+* Streamlined Cancellation
+* Tree-Like Diagnostic Observability
+
+### Old way with ExecutorService
+```
+// Danger: Lacks structural cleanup guarantees
+try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    Future<String> futureA = executor.submit(() -> fetchDataA());
+    Future<String> futureB = executor.submit(() -> fetchDataB());
+    
+    // If futureA.get() throws an exception, futureB keeps running blindly
+    return futureA.get() + " & " + futureB.get(); 
+}
+```
+
+### New way with StructuredTaskScope
+```
+// Safe: Structured, self-contained unit of work
+try (var scope = new StructuredTaskScope<>(SubtaskJoiner.allSuccessful())) {
+    
+    // Forks subtasks into explicitly tracked virtual threads
+    Subtask<String> taskA = scope.fork(() -> fetchDataA());
+    Subtask<String> taskB = scope.fork(() -> fetchDataB());
+
+    scope.join(); // Synchronization point: awaits execution or failure
+    
+    return taskA.get() + " & " + taskB.get();
+} // All threads are guaranteed terminated here
+```
