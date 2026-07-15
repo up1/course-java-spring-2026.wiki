@@ -46,3 +46,32 @@ public class MainVT {
     }
 }
 ```
+
+## Create 1 million Virtual Thread
+```
+public class MainMillionVT {
+    static void main() throws InterruptedException {
+        Instant start = Instant.now();
+        Set<Long> vThreadIds = new HashSet<>();
+
+        // Create 1 million virtual threads
+        var vThreads = IntStream.range(0, 1_000_000).mapToObj(i -> Thread.ofVirtual().unstarted(() -> {
+            vThreadIds.add(Thread.currentThread().getId());
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        })).toList();
+
+        vThreads.forEach(Thread::start);
+        for (var thread : vThreads) {
+            thread.join();
+        }
+
+        Instant end = Instant.now();
+        System.out.println("Time =" + Duration.between(start, end).toMillis() + " ms");
+        System.out.println("Number of unique vThreads used " + vThreadIds.size());
+    }
+}
+```
