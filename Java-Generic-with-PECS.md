@@ -1,7 +1,7 @@
 # Java Generic with PECS
 * PECS(Producer Extends, Consumer Super)
-* Producer -> Read
-* Consumer -> Write
+* Producer -> Read -> get value
+* Consumer -> Write -> set/add value
 * T -> Read and Write
 
 ## Summary
