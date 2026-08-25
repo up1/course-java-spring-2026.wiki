@@ -67,3 +67,11 @@ public class UserService {
     }
 }
 ```
+## Config package-level
+File `package-info.java`
+```
+@NullMarked
+package com.example.demonull;
+
+import org.jspecify.annotations.NullMarked;
+```
