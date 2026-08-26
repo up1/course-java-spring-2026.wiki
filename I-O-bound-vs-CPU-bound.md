@@ -18,7 +18,7 @@
   * TIMED_WAITING or BLOCKED => I/O bound
 * tomcat.threads.busy. (max default = 200)
 
-## Example code of I/O bound
+## Example code of I/O tasks
 ```
 @Service
 public class OrderProcessingService {
@@ -44,6 +44,38 @@ public class OrderProcessingService {
         Order savedOrder = orderRepository.save(new Order(user, payment));
 
         return new OrderResult(savedOrder);
+    }
+}
+```
+
+## Example code of CPU tasks
+```
+@Service
+public class SecurityBatchService {
+
+    // 1. Cryptographic Hashing: Extremely mathematically heavy operations
+    public String hashPassword(String password, byte[] salt) throws Exception {
+        // PBKDF2 with 600,000 iterations forces the CPU to work heavily by design
+        KeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 600000, 256);
+        SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+        byte[] hash = factory.generateSecret(spec).getEncoded();
+        
+        return Base64.getEncoder().encodeToString(hash);
+    }
+
+    // 2. Heavy Data Processing: Complex operations entirely in application memory (RAM)
+    public List<ProcessedLog> processAndSortLargeDataset(List<RawLog> massiveLogList) {
+        return massiveLogList.parallelStream() // Utilizes multiple CPU cores simultaneously
+                .filter(log -> log.getPayload().matches(".*[A-Za-z0-9+/=]{40,}.*")) // Complex Regex
+                .map(this::transformDataInMemory) 
+                .sorted((a, b) -> Double.compare(b.getCalculatedScore(), a.getCalculatedScore())) // Sorting
+                .collect(Collectors.toList());
+    }
+
+    private ProcessedLog transformDataInMemory(RawLog log) {
+        // Simulating heavy string manipulation or mathematical matrix calculations
+        double score = Math.sin(log.getId()) * Math.cos(log.getTimestamp());
+        return new ProcessedLog(log, score);
     }
 }
 ```
