@@ -13,7 +13,7 @@
 * top/htop
 
 ### 2. Monitor Micrometer & Spring Boot Actuator Metrics
-* jvm.threads.states
+* `jvm.threads.states` or `jvm_threads_states_threads`
   * RUNNABLE => CPU task
   * TIMED_WAITING or BLOCKED => I/O bound
 * tomcat.threads.busy. (max default = 200)
