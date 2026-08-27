@@ -241,3 +241,18 @@ public class PaymentController {
 }
 ```
 
+### 2.2 Working with [Opentelemetry](https://opentelemetry.io/)
+* https://opentelemetry.io/docs/zero-code/java/spring-boot-starter/
+
+```
+@Service
+public class OrderService {
+
+    // Automatically records execution time and execution count metrics
+    @Observed(name = "order.processing", developmental = "production")
+    public void processOrder(String orderId) {
+        // Business logic here
+    }
+}
+```
+
