@@ -261,3 +261,10 @@ Export metric data to [OTEL collector](https://opentelemetry.io/docs/collector/)
 management.otlp.metrics.export.url=http://localhost:4318/v1/metrics
 ```
 
+Start [LGTM stack](https://grafana.com/about/grafana-stack/)
+* https://hub.docker.com/r/grafana/otel-lgtm
+```
+$docker pull grafana/otel-lgtm:latest
+$docker run -p 3000:3000 -p 4317:4317 -p 4318:4318 --rm -ti grafana/otel-lgtm
+```
+
