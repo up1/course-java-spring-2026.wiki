@@ -259,6 +259,8 @@ public class OrderService {
 Export metric data to [OTEL collector](https://opentelemetry.io/docs/collector/)
 ```
 management.otlp.metrics.export.url=http://localhost:4318/v1/metrics
+
+management.otlp.metrics.export.step=5s
 ```
 
 Start [LGTM stack](https://grafana.com/about/grafana-stack/)
