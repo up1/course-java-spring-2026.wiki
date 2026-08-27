@@ -63,3 +63,118 @@ File `logback-spring.xml`
     </root>
 </configuration>
 ```
+
+### 1.3 Log all requests !!
+* Working with Servlet filter in Spring Boot
+
+
+File `AsyncRequestLoggingFilter.java`
+```
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.util.ContentCachingRequestWrapper;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+
+@Component
+@Order(Ordered.HIGHEST_PRECEDENCE) // Ensures this runs first to catch the request early
+public class AsyncRequestLoggingFilter extends OncePerRequestFilter {
+
+    private static final Logger log = LoggerFactory.getLogger(AsyncRequestLoggingFilter.class);
+    private static final byte[] EMPTY_BYTES = new byte[0];
+    // Bounds memory used for caching a request body; methods without a typical body skip wrapping entirely
+    private static final int MAX_PAYLOAD_LENGTH = 64 * 1024;
+    private static final Set<String> BODY_METHODS = Set.of("POST", "PUT", "PATCH");
+
+    private final ExecutorService logExecutor;
+
+    // Inject the virtual-thread executor to keep logging asynchronous
+    public AsyncRequestLoggingFilter(@Qualifier("logExecutor") ExecutorService logExecutor) {
+        this.logExecutor = logExecutor;
+    }
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+
+        // 1. Only wrap when the method typically carries a body; avoids allocation/copy overhead for GET/HEAD/DELETE/etc.
+        boolean captureBody = BODY_METHODS.contains(request.getMethod());
+        ContentCachingRequestWrapper wrappedRequest = captureBody
+                ? new ContentCachingRequestWrapper(request, MAX_PAYLOAD_LENGTH)
+                : null;
+
+        // 2. Generate and track a correlation ID for the request lifecycle
+        String requestId = request.getHeader("X-Request-ID");
+        if (requestId == null || requestId.isBlank()) {
+            requestId = UUID.randomUUID().toString();
+        }
+        MDC.put("requestId", requestId);
+        String currentRequestId = requestId;
+
+        try {
+            // 3. Continue processing down the chain so the controller runs
+            filterChain.doFilter(wrappedRequest != null ? wrappedRequest : request, response);
+        } finally {
+            // 4. Capture raw bytes only; defer the UTF-8 decode to the background thread
+            byte[] buf = wrappedRequest != null ? wrappedRequest.getContentAsByteArray() : EMPTY_BYTES;
+
+            if (buf.length > 0) {
+                String method = request.getMethod();
+                String uri = request.getRequestURI();
+                String query = request.getQueryString();
+
+                // Dispatch logging to background thread to clear HTTP thread quickly
+                logExecutor.submit(() -> {
+                    try {
+                        // Re-apply MDC context to the background thread
+                        MDC.put("requestId", currentRequestId);
+
+                        String payload = new String(buf, StandardCharsets.UTF_8);
+                        log.atInfo().setMessage("Incoming HTTP Request Payload Captured").addKeyValue("http_method", method).addKeyValue("url_path", uri).addKeyValue("query_string", query != null ? query : "").addKeyValue("payload", payload).log();
+                    } finally {
+                        MDC.clear();
+                    }
+                });
+            }
+
+            // Clean up the main Tomcat worker thread MDC
+            MDC.clear();
+        }
+    }
+}
+```
+
+Config asyc log in file `AsyncLoggingConfig.java`
+```
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+
+@Configuration
+public class AsyncLoggingConfig {
+
+    // Virtual threads scale to spike traffic without pool sizing/queueing tradeoffs
+    @Bean(name = "logExecutor", destroyMethod = "close")
+    public ExecutorService logExecutor() {
+        ThreadFactory factory = Thread.ofVirtual().name("AsyncLog-Thread-", 0).factory();
+        return Executors.newThreadPerTaskExecutor(factory);
+    }
+}
+```
+
