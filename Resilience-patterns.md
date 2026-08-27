@@ -4,6 +4,6 @@
 * [Application resiliency patterns](https://learn.microsoft.com/en-us/dotnet/architecture/cloud-native/application-resiliency-patterns)
 
 ## Spring framework 7
-* [Spring resilience]https://docs.spring.io/spring-framework/reference/core/resilience.html
+* [Spring resilience](https://docs.spring.io/spring-framework/reference/core/resilience.html)
   * Retryable
   * ConcurrencyLimit
