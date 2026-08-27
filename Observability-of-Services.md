@@ -256,3 +256,8 @@ public class OrderService {
 }
 ```
 
+Export metric data to [OTEL collector](https://opentelemetry.io/docs/collector/)
+```
+management.otlp.metrics.export.url=http://localhost:4318/v1/metrics
+```
+
