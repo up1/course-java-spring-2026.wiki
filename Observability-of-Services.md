@@ -249,7 +249,7 @@ public class PaymentController {
 public class OrderService {
 
     // Automatically records execution time and execution count metrics
-    @Observed(name = "order.processing", developmental = "production")
+    @Observed(name = "order.processing")
     public void processOrder(String orderId) {
         // Business logic here
     }
