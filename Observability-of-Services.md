@@ -178,3 +178,66 @@ public class AsyncLoggingConfig {
 }
 ```
 
+## 2. Application Metrics
+* [Actuator and Prometheus](https://docs.spring.io/spring-boot/reference/actuator/metrics.html)
+* OpenTelemetry
+
+
+### 2.1 Working with Actuator
+* Working with custom metrics
+  * Counter
+  * Timer
+  * Gauge
+
+```
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import java.util.concurrent.atomic.AtomicInteger;
+
+@RestController
+public class PaymentController {
+
+    private final Counter paymentCounter;
+    private final Timer paymentTimer;
+    private final AtomicInteger activeTransactions;
+
+    public PaymentController(MeterRegistry registry) {
+        // 1. Counter: Tracks cumulative events (Only goes up)
+        this.paymentCounter = Counter.builder("payment_received_total")
+                .description("Total number of processed payments")
+                .tag("region", "US")
+                .register(registry);
+
+        // 2. Timer: Measures short-duration short tasks and latencies
+        this.paymentTimer = Timer.builder("payment_processing_duration")
+                .description("Time taken to clear payment")
+                .register(registry);
+
+        // 3. Gauge: Tracks a fluctuating instantaneous value
+        this.activeTransactions = registry.gauge("payment_active_transactions", new AtomicInteger(0));
+    }
+
+    @GetMapping("/payment")
+    public String handlePayment() {
+        paymentCounter.increment(); // Track count
+        activeTransactions.incrementAndGet(); // Adjust gauge up
+
+        String result = paymentTimer.record(() -> {
+            // Simulate payment processing execution
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            return "Payment successful";
+        });
+
+        activeTransactions.decrementAndGet(); // Adjust gauge down
+        return result;
+    }
+}
+```
+
