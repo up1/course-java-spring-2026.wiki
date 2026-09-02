@@ -1,8 +1,9 @@
 # Project Structure
 * [Spring Boot :: Structuring Your Code](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)
+* [Spring Modulith](https://spring.io/projects/spring-modulith)
 
 
-## Verify Structure with [ArchUnit](https://www.archunit.org/)
+## 1. Verify Structure with [ArchUnit](https://www.archunit.org/)
 
 File `pom.xml`
 ```
@@ -48,4 +49,35 @@ public class ArchitectureTest {
 
 
 }
+```
+
+## 2. Spring Modulith
+* Add dependencies to project
+
+Create test cases
+```
+public class ModulithStructureTest {
+    ApplicationModules modules = ApplicationModules.of(Demo02Application.class);
+
+    @Test
+    void verifyArchitecture() {
+        // Automatically checks for cyclic dependencies and illegal package imports
+        modules.verify();
+    }
+
+    @Test
+    void writeDocumentation() {
+        // Automatically creates Asciidoc/PlantUML diagrams of your system inside target/modulith-docs
+        new Documenter(modules)
+                .writeModulesAsPlantUml()
+                .writeDocumentation()
+                .writeModuleCanvases()
+                .writeIndividualModulesAsPlantUml();
+    }
+}
+```
+
+Run
+```
+$mvnw clean package
 ```
