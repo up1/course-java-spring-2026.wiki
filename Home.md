@@ -9,3 +9,4 @@
 * [ArchUnit](https://github.com/up1/demo-archunit)
   * Check structure of project
 * [Spring + Test containers](https://github.com/up1/workshop-springboot-test-containers)
+* https://github.com/up1/workshop-springboot-4-testing
