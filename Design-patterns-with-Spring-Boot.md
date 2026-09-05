@@ -60,3 +60,30 @@ public class PaymentService {
     }
 }
 ```
+
+## 2. Template method
+```
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class UserCreateService extends  BaseService<UserRequest, UserResponse> {
+
+    @Override
+    @Transactional
+    void doProcess(UserRequest userRequest, UserResponse userResponse) {
+    }
+
+}
+
+record UserRequest(String username, String password) {
+}
+record UserResponse(String username, String password) {}
+
+
+abstract class BaseService<Req, Res> {
+    abstract void doProcess(Req req, Res res);
+    public void process(Req req, Res res) {
+    }
+}
+```
